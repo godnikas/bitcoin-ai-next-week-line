@@ -27,6 +27,13 @@ function main(): void {
   if (sentences.length !== 1) {
     throw new Error(`entry must be one sentence, got ${sentences.length}`);
   }
+  // On subject: the judge's first criterion is that the line predicts what
+  // BOTH Bitcoin and AI agents do next week — refuse a line that drops one.
+  for (const subject of ["Bitcoin", "AI agents"]) {
+    if (!text.includes(subject)) {
+      throw new Error(`entry must name ${subject}`);
+    }
+  }
 
   const outDir = "/output";
   mkdirSync(outDir, { recursive: true });
